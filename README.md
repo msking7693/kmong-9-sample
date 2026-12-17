@@ -10,10 +10,10 @@
 ## 1. 폴더 구성
 
 ```
-kmong-9-sample/
+kmong-9-sample/                   ← 납품 ZIP 구성 (저장소에는 index.html · og-image.png · README.md)
 ├─ index.html          ← 전체 페이지 (HTML + CSS + JS 인라인)
 ├─ og-image.png        ← 카카오톡·SNS 공유 썸네일 (1200×630)
-└─ tools/make_og_image.py   ← 썸네일 재생성 스크립트 (문구·색 바꿔 다시 뽑을 때)
+└─ tools/make_og_image.py   ← 썸네일 재생성 스크립트 (문구·색 바꿔 다시 뽑을 때 · Python Pillow)
 ```
 
 ## 2. 바로 수정하는 곳 (5분 커스터마이징)
