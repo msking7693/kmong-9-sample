@@ -1402,12 +1402,12 @@ table.price thead .is-best{background:var(--accent);}
 
       var total      = classPay + optTotal;
       var savings    = round100(listMonthly * t.months + optTotal - total);
-      var perSession = sessions > 0 ? round100(classPay / sessions) : 0;
+      var perSession = sessions > 0 ? Math.round(classPay / sessions) : 0;
 
       return {
         program: s.program, freq: s.freq, term: s.term,
         unit: unit, sessions: sessions, months: t.months,
-        monthly: round100(total / t.months),
+        monthly: Math.round(total / t.months),
         perSession: perSession,
         total: total,
         savings: savings,
