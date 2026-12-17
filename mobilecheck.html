@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>임시 모바일 확인</title>
+<style>body{margin:0;background:#2b2b2b;display:flex;gap:16px;padding:16px;font-family:sans-serif}
+iframe{border:0;background:#F8F5EF;border-radius:8px}</style></head>
+<body>
+<iframe id="a" src="./index.html?v=2" width="390" height="780"></iframe>
+<iframe id="b" src="./index.html?v=2" width="390" height="780"></iframe>
+<script>
+function go(id, y){
+  var f = document.getElementById(id);
+  f.addEventListener('load', function(){
+    var w = f.contentWindow, el = w.document.getElementById('quote');
+    w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY + y);
+  });
+}
+go('a', -8);      // 계산기 상단
+go('b', 900);     // 계산기 결과 패널
+</script>
+</body></html>
