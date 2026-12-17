@@ -144,6 +144,13 @@ ul{padding:0;list-style:none;}
 .nav a:hover{color:var(--brand);}
 .header .btn{padding:11px 22px;font-size:14.5px;}
 
+/* 모바일 드롭다운 메뉴 — 데스크톱에서는 절대 표시되지 않음 */
+.mobile-nav{display:none;flex-direction:column;gap:2px;padding:0 24px 20px;}
+.mobile-nav a{padding:13px 4px;font-weight:600;border-bottom:1px solid var(--line);}
+.mobile-nav a:last-child{border-bottom:0;}
+.mobile-nav:not([hidden]){display:flex;}
+@media (min-width:761px){.mobile-nav{display:none!important;}}
+
 /* 모바일 메뉴 버튼 */
 .menu-btn{
   display:none;width:44px;height:44px;border:0;background:transparent;
@@ -488,14 +495,13 @@ table.price thead .is-best{background:var(--accent);}
     </button>
   </div>
 
-  <!-- 모바일 드롭다운 메뉴 -->
-  <div id="mobileNav" class="wrap" hidden
-       style="padding-bottom:20px;display:flex;flex-direction:column;gap:4px;">
-    <a href="#why" style="padding:12px 4px;font-weight:600;">프로그램</a>
-    <a href="#process" style="padding:12px 4px;font-weight:600;">진행 방식</a>
-    <a href="#price" style="padding:12px 4px;font-weight:600;">가격</a>
-    <a href="#faq" style="padding:12px 4px;font-weight:600;">FAQ</a>
-    <a href="#contact" style="padding:12px 4px;font-weight:600;">오시는 길</a>
+  <!-- 모바일 드롭다운 메뉴 (760px 이하에서만 노출) -->
+  <div id="mobileNav" class="mobile-nav" hidden>
+    <a href="#why">프로그램</a>
+    <a href="#process">진행 방식</a>
+    <a href="#price">가격</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">오시는 길</a>
   </div>
 </header>
 
