@@ -33,11 +33,14 @@
 <meta property="og:image" content="https://msking7693.github.io/kmong-9-sample/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="아틀리에 쉼 · 성수동 프리미엄 필라테스 — 체형 진단으로 설계하는 8주 프로그램">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="아틀리에 쉼 | 성수동 프리미엄 필라테스">
 <meta name="twitter:description" content="체형 진단으로 설계하는 8주 프로그램. 소수정예 4인 그룹 · 1:1 프라이빗.">
 <meta name="twitter:image" content="https://msking7693.github.io/kmong-9-sample/og-image.png">
+<meta name="twitter:image:alt" content="아틀리에 쉼 · 성수동 프리미엄 필라테스 — 체형 진단으로 설계하는 8주 프로그램">
 
 <!-- ── 파비콘 (텍스트 SVG, 외부 파일 불필요) ───────────── -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233B5449'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='700' fill='%23F8F5EF' text-anchor='middle'%3E쉼%3C/text%3E%3C/svg%3E">
@@ -457,6 +460,41 @@ table.price thead .is-best{background:var(--accent);}
   border-top:1px solid var(--line);
 }
 .fixed-bar .btn{flex:1;padding:13px 10px;font-size:14.5px;}
+
+/* ============================================================
+   12-1. 데모 안내 토스트 (포트폴리오 샘플 전용)
+   - 예약 링크(CONTACT)가 placeholder인 동안 버튼을 누르면
+     외부로 나가지 않고 이 안내를 띄웁니다.
+   - 실제 링크를 넣으면 자동으로 꺼지고 새 탭 이동으로 바뀝니다.
+   ============================================================ */
+.demo-toast{
+  position:fixed;left:50%;bottom:28px;z-index:90;
+  width:min(560px, calc(100% - 32px));
+  display:flex;align-items:flex-start;gap:12px;
+  padding:15px 16px 15px 18px;border-radius:16px;
+  background:rgba(29,26,22,.95);color:#F8F5EF;
+  font-size:14.5px;line-height:1.55;text-align:left;
+  box-shadow:0 16px 44px rgba(29,26,22,.3);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate(-50%,14px);
+  transition:opacity .22s ease, transform .22s ease, visibility .22s ease;
+}
+.demo-toast.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);}
+.demo-toast__icon{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:#fff;display:grid;place-items:center;
+  font-size:13px;font-weight:800;line-height:1;margin-top:1px;
+}
+.demo-toast__body{margin:0;flex:1 1 auto;}
+.demo-toast__body b{display:block;font-size:12px;letter-spacing:.1em;color:#F3C08B;margin-bottom:3px;}
+.demo-toast__close{
+  flex:0 0 auto;width:28px;height:28px;border:0;border-radius:8px;margin:-2px -4px 0 0;
+  background:rgba(255,255,255,.1);color:#F8F5EF;font-size:15px;line-height:1;
+}
+.demo-toast__close:hover{background:rgba(255,255,255,.2);}
+@media (max-width:760px){
+  .demo-toast{bottom:calc(84px + env(safe-area-inset-bottom));font-size:14px;padding:14px 14px 14px 16px;}
+}
 
 /* ============================================================
    13. 스크롤 등장 애니메이션
@@ -1100,6 +1138,17 @@ table.price thead .is-best{background:var(--accent);}
 </div>
 
 <!-- ============================================================
+     데모 안내 토스트
+     - 포트폴리오 샘플에서 예약 버튼을 눌렀을 때 표시됩니다.
+     - 실제 예약 링크를 CONTACT 에 넣으면 표시되지 않습니다.
+     ============================================================ -->
+<div class="demo-toast" id="demoToast" role="status" aria-live="polite">
+  <span class="demo-toast__icon" aria-hidden="true">i</span>
+  <p class="demo-toast__body"><b>샘플 안내</b><span id="demoToastText">포트폴리오 샘플입니다. 실제 제작 시 고객사의 카카오·네이버 예약 링크가 연결됩니다.</span></p>
+  <button class="demo-toast__close" type="button" id="demoToastClose" aria-label="안내 닫기">✕</button>
+</div>
+
+<!-- ============================================================
      구조화 데이터 (JSON-LD) — 네이버·구글 리치 결과 및 AI 검색 인용용
      ============================================================ -->
 <script type="application/ld+json">
@@ -1217,8 +1266,9 @@ table.price thead .is-best{background:var(--accent);}
 
   /* ---------------------------------------------------------
      [1] 예약·문의 링크 설정 (★ 실제 납품 시 이 값만 수정)
-     값이 PLACEHOLDER(기본값)이면 해당 버튼은 페이지 내
-     #contact 섹션으로 이동합니다.
+     - 값이 PLACEHOLDER(기본값)인 동안에는 버튼을 누르면
+       데모 안내 토스트가 뜨고 외부로 나가지 않습니다.
+     - 실제 주소를 넣는 순간 그 버튼은 새 탭으로 이동합니다.
      --------------------------------------------------------- */
   var CONTACT = {
     // 카카오톡 채널 1:1 채팅 주소
@@ -1237,22 +1287,70 @@ table.price thead .is-best{background:var(--accent);}
     return !v || /YOUR_|0000000$/.test(v);
   };
 
+  // 안내 문구 (실제 납품 시에는 CONTACT 값이 채워져 토스트가 뜨지 않습니다)
+  var DEMO_TEXT = "포트폴리오 샘플입니다. 실제 제작 시 고객사의 카카오·네이버 예약 링크가 연결됩니다.";
+  var DEMO_TEXT_PHONE = "포트폴리오 샘플입니다. 실제 제작 시 고객사의 대표 전화로 연결됩니다.";
+
+  /* 데모 안내 토스트 제어 */
+  var demoToast = document.getElementById("demoToast");
+  var demoToastText = document.getElementById("demoToastText");
+  var demoToastClose = document.getElementById("demoToastClose");
+  var demoToastTimer = null;
+  var DEMO_MS = 6000;
+
+  function hideDemoNotice() {
+    if (!demoToast) return;
+    demoToast.classList.remove("is-on");
+    if (demoToastTimer) {
+      clearTimeout(demoToastTimer);
+      demoToastTimer = null;
+    }
+  }
+
+  function showDemoNotice(msg) {
+    if (!demoToast) return;
+    demoToastText.textContent = msg || DEMO_TEXT;
+    demoToast.classList.add("is-on");
+    if (demoToastTimer) clearTimeout(demoToastTimer);
+    demoToastTimer = setTimeout(hideDemoNotice, DEMO_MS);
+  }
+
+  if (demoToastClose) {
+    demoToastClose.addEventListener("click", hideDemoNotice);
+  }
+  if (demoToast) {
+    // 안내 문구 영역을 누르면 바로 닫기 (닫기 버튼을 찾기 쉽게)
+    demoToastText.addEventListener("click", hideDemoNotice);
+  }
+  // Esc 키로 닫기
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") hideDemoNotice();
+  });
+
   // data-cta="kakao|naver|phone" 를 가진 모든 요소에 실제 링크 연결
-  document.querySelectorAll('[data-cta]').forEach(function (el) {
+  document.querySelectorAll("[data-cta]").forEach(function (el) {
     var key = el.getAttribute("data-cta");
     var target = CONTACT[key];
 
-    if (key === "phone") {
-      if (!isPlaceholder(target)) el.setAttribute("href", "tel:" + target);
+    // 링크가 아직 없으면 → 데모 안내만 토스트로 표시하고 외부로 나가지 않음
+    if (isPlaceholder(target)) {
+      el.classList.add("is-demo");
+      if (key === "phone") el.setAttribute("href", "#contact");
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        showDemoNotice(key === "phone" ? DEMO_TEXT_PHONE : DEMO_TEXT);
+      });
       return;
     }
-    if (!isPlaceholder(target)) {
-      el.setAttribute("href", target);
-      el.setAttribute("target", "_blank");
-      el.setAttribute("rel", "noopener noreferrer");
-    } else {
-      el.setAttribute("href", "#contact"); // 링크 미설정 시 섹션 이동
+
+    // 실제 링크가 설정된 경우
+    if (key === "phone") {
+      el.setAttribute("href", "tel:" + target);
+      return;
     }
+    el.setAttribute("href", target);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
   });
 
   /* ---------------------------------------------------------
