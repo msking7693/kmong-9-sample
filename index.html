@@ -1451,26 +1451,27 @@ table.price thead .is-best{background:var(--accent);}
         : "-";
 
       $("qSummary").value = summaryText(r);
+      toast.textContent = ""; // 선택이 바뀌면 이전 안내 문구는 지움
       return r;
     }
 
     // 선택이 바뀌는 즉시 재계산
     quoteBox.addEventListener("change", render);
 
-    /* 견적 요약 복사 — 클립보드를 못 쓰는 환경은 예전 방식으로 대체 */
+    /* 견적 요약 복사 — 클립보드를 못 쓰는 환경은 예전 방식으로 대체
+       안내 문구는 다음 선택이 바뀔 때까지 그대로 남겨 둡습니다. */
     var toast = $("qToast");
-    var toastTimer = null;
 
     function notify(msg) {
       toast.textContent = msg;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.textContent = ""; }, 2600);
     }
 
     $("qCopy").addEventListener("click", function () {
       var text = $("qSummary").value;
-      var done = function () { notify("견적 요약을 복사했어요. 카카오톡에 붙여넣어 주세요."); };
+      var done = function () { notify("✓ 견적 요약을 복사했어요. 카카오톡에 붙여넣어 주세요."); };
       var fail = function () { notify("요약을 길게 눌러 직접 복사해 주세요."); };
+
+      toast.textContent = "";
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fail);
